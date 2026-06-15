@@ -4,7 +4,7 @@ Personal academic webpage for Benard L. Patawah, Ph.D. candidate at Illinois Ins
 
 ## Live Site
 
-[https://yourusername.github.io](https://yourusername.github.io)
+[https://Elbenard.github.io](https://Elbenard.github.io)
 
 ## About
 
