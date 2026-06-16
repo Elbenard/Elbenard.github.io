@@ -1,600 +1,674 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benard L. Patawah</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Benard L. Patawah — Bifunctional Electrocatalysis & In Situ X-ray Spectroscopy</title>
+<meta name="description" content="Benard L. Patawah — Ph.D. candidate (Physics, Illinois Tech / Argonne) designing bifunctional ORR/OER electrocatalysts and air cathodes for metal-air batteries, probed with in situ synchrotron X-ray absorption spectroscopy." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --porcelain:#F4F6F8;
+    --paper:#FFFFFF;
+    --ink:#0C111D;
+    --ink-soft:#161E2E;
+    --slate:#525C6E;
+    --slate-light:#7A8395;
+    --beam:#2741E0;
+    --beam-deep:#1A2BAA;
+    --copper:#BF5E2A;
+    --line:#E3E6EC;
+    --line-soft:#EDEFF3;
 
-  <style>
-    :root {
-      --navy:           #0D1B2A;
-      --navy-mid:       #162438;
-      --electric:       #2979FF;
-      --electric-light: #5B9BFF;
-      --oxygen:         #E8F4FD;
-      --graphite:       #4A5568;
-      --mist:           #8FA3B8;
-      --white:          #FFFFFF;
-      --rule:           rgba(41,121,255,0.18);
-      --display:        'DM Serif Display', Georgia, serif;
-      --body:           'Inter', system-ui, sans-serif;
-      --sidebar-w:      280px;
-      --content-max:    760px;
-    }
+    --display:"Newsreader",Georgia,serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--body);
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--navy);
-      background: var(--white);
-      display: flex;
-      min-height: 100vh;
-    }
-    a { color: var(--electric); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    --maxw:1140px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
 
-    /* ── SIDEBAR ── */
-    .sidebar {
-      width: var(--sidebar-w);
-      min-width: var(--sidebar-w);
-      background: var(--navy);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 48px 32px 40px;
-      overflow-y: auto;
-    }
-    .orr-oer-icon { width: 72px; height: 72px; margin-bottom: 28px; flex-shrink: 0; }
-    .sidebar-name {
-      font-family: var(--display);
-      font-size: 1.35rem;
-      line-height: 1.25;
-      color: var(--white);
-      margin-bottom: 6px;
-    }
-    .sidebar-role {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--electric-light);
-      margin-bottom: 6px;
-    }
-    .sidebar-field {
-      font-size: 0.8rem;
-      color: var(--mist);
-      line-height: 1.5;
-      margin-bottom: 24px;
-      border-left: 2px solid var(--electric);
-      padding-left: 10px;
-    }
-    .sidebar-affil {
-      font-size: 0.78rem;
-      color: var(--mist);
-      margin-bottom: 8px;
-      line-height: 1.5;
-    }
-    .sidebar-affil strong { color: var(--electric-light); display: block; font-weight: 500; }
-    .sidebar-email {
-      font-size: 0.78rem;
-      color: var(--mist);
-      margin-top: 10px;
-      margin-bottom: 28px;
-      word-break: break-all;
-    }
-    .sidebar-email a { color: var(--electric-light); }
-    nav { flex: 1; }
-    nav ul { list-style: none; }
-    nav ul li { margin-bottom: 4px; }
-    nav ul li a {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--mist);
-      padding: 6px 0;
-      transition: color 0.2s;
-      border-bottom: 1px solid transparent;
-    }
-    nav ul li a:hover, nav ul li a.active {
-      color: var(--white);
-      text-decoration: none;
-      border-bottom-color: var(--electric);
-    }
-    .sidebar-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 32px;
-    }
-    .sidebar-links a {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--mist);
-      padding: 4px 10px;
-      border: 1px solid rgba(143,163,184,0.3);
-      border-radius: 3px;
-      transition: all 0.2s;
-    }
-    .sidebar-links a:hover {
-      color: var(--white);
-      border-color: var(--electric);
-      background: rgba(41,121,255,0.12);
-      text-decoration: none;
-    }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--porcelain);color:var(--ink);
+    font-family:var(--body);font-size:16.5px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    html:focus-within{scroll-behavior:smooth;}
+  }
+  a{color:inherit;}
+  ::selection{background:rgba(39,65,224,.16);}
 
-    /* ── MAIN ── */
-    .main {
-      flex: 1;
-      padding: 64px 60px 80px;
-      max-width: calc(var(--content-max) + 120px);
-    }
-    .section { margin-bottom: 72px; }
-    .section-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--electric);
-      margin-bottom: 10px;
-    }
-    .section-title {
-      font-family: var(--display);
-      font-size: 1.65rem;
-      color: var(--navy);
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .prose { color: var(--graphite); font-size: 0.93rem; line-height: 1.8; max-width: var(--content-max); }
-    .prose p { margin-bottom: 14px; }
-    .prose p:last-child { margin-bottom: 0; }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  @media(max-width:560px){.wrap{padding:0 20px;}}
 
-    /* ── NEWS ── */
-    .news-list { list-style: none; max-width: var(--content-max); }
-    .news-list li {
-      display: flex;
-      gap: 18px;
-      padding: 12px 0;
-      border-bottom: 1px solid #EDF2F7;
-      font-size: 0.88rem;
-      color: var(--graphite);
-      align-items: flex-start;
-    }
-    .news-list li:last-child { border-bottom: none; }
-    .news-date {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--electric);
-      white-space: nowrap;
-      margin-top: 3px;
-      min-width: 80px;
-    }
+  /* ---- eyebrow / labels ---- */
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--beam);font-weight:500;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--beam);opacity:.7;}
 
-    /* ── PUBLICATIONS ── */
-    .pub-item {
-      display: flex;
-      gap: 22px;
-      padding: 22px 0;
-      border-bottom: 1px solid #EDF2F7;
-      max-width: var(--content-max);
-      align-items: flex-start;
-    }
-    .pub-item:last-child { border-bottom: none; }
-    .pub-num {
-      font-family: var(--display);
-      font-size: 1.4rem;
-      color: var(--rule);
-      min-width: 32px;
-      line-height: 1;
-      margin-top: 4px;
-      user-select: none;
-    }
-    .pub-body { flex: 1; }
-    .pub-title { font-size: 0.92rem; font-weight: 600; color: var(--navy); line-height: 1.45; margin-bottom: 4px; }
-    .pub-authors { font-size: 0.82rem; color: var(--graphite); margin-bottom: 4px; }
-    .pub-authors strong { color: var(--navy); }
-    .pub-venue { font-size: 0.78rem; font-style: italic; color: var(--mist); margin-bottom: 8px; }
-    .pub-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .pub-link {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--electric);
-      padding: 2px 8px;
-      border: 1px solid var(--electric);
-      border-radius: 3px;
-      transition: all 0.18s;
-    }
-    .pub-link:hover { background: var(--electric); color: var(--white); text-decoration: none; }
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em;}
+  h2.sec-title{font-size:clamp(28px,4vw,42px);margin:18px 0 0;letter-spacing:-.02em;}
+  p{margin:0 0 1.1em;}
 
-    /* ── RESEARCH GRID ── */
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      max-width: var(--content-max);
-    }
-    .research-card {
-      background: var(--oxygen);
-      border-left: 3px solid var(--electric);
-      border-radius: 4px;
-      padding: 16px 18px;
-    }
-    .research-card-title { font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
-    .research-card-desc { font-size: 0.78rem; color: var(--graphite); line-height: 1.55; }
+  /* ---------- NAV ---------- */
+  nav.top{
+    position:sticky;top:0;z-index:60;
+    background:rgba(244,246,248,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.top .row{display:flex;align-items:center;justify-content:space-between;height:62px;}
+  .brand{font-family:var(--display);font-size:18px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:11px;}
+  .brand .mark{width:24px;height:24px;flex:none;}
+  .navlinks{display:flex;gap:26px;align-items:center;}
+  .navlinks a{
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    text-decoration:none;color:var(--slate);transition:color .2s var(--ease);
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a.cv{color:var(--beam);}
+  @media(max-width:820px){.navlinks{display:none;}}
 
-    /* ── EXPERIENCE ── */
-    .exp-list { list-style: none; max-width: var(--content-max); }
-    .exp-item {
-      display: flex;
-      gap: 20px;
-      padding: 18px 0;
-      border-bottom: 1px solid #EDF2F7;
-      align-items: flex-start;
-    }
-    .exp-item:last-child { border-bottom: none; }
-    .exp-dot {
-      width: 10px;
-      height: 10px;
-      min-width: 10px;
-      border-radius: 50%;
-      background: var(--electric);
-      margin-top: 6px;
-    }
-    .exp-body { flex: 1; }
-    .exp-title { font-size: 0.92rem; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
-    .exp-org { font-size: 0.82rem; color: var(--electric); margin-bottom: 2px; }
-    .exp-meta { font-size: 0.75rem; color: var(--mist); margin-bottom: 6px; }
-    .exp-desc { font-size: 0.83rem; color: var(--graphite); line-height: 1.6; }
+  /* ---------- HERO ---------- */
+  .hero{padding:clamp(48px,9vw,104px) 0 clamp(40px,7vw,76px);}
+  .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,64px);align-items:center;}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:36px;}}
 
-    /* ── CONTACT ── */
-    .contact-block {
-      background: var(--navy);
-      color: var(--white);
-      border-radius: 6px;
-      padding: 32px 36px;
-      max-width: 480px;
-    }
-    .contact-block p { font-size: 0.88rem; color: var(--mist); margin-bottom: 18px; line-height: 1.65; }
-    .contact-block a { color: var(--electric-light); }
-    .contact-block strong { color: var(--white); display: block; font-family: var(--display); font-size: 1.1rem; margin-bottom: 6px; }
+  .hero h1{font-size:clamp(40px,7.4vw,76px);font-weight:300;margin:18px 0 0;}
+  .hero h1 .em{font-style:italic;font-weight:400;}
+  .role{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--slate);margin-top:18px;text-transform:uppercase;}
+  .thesis{font-family:var(--display);font-size:clamp(19px,2.4vw,23px);line-height:1.45;color:var(--ink-soft);margin:22px 0 0;max-width:30ch;font-weight:300;}
 
-    /* ── SVG ANIMATION ── */
-    @keyframes spin-cw  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
-    @keyframes spin-ccw { from { transform: rotate(0deg);   } to { transform: rotate(-360deg); } }
-    .ring-outer { transform-origin: 36px 36px; animation: spin-cw  8s linear infinite; }
-    .ring-inner { transform-origin: 36px 36px; animation: spin-ccw 5s linear infinite; }
-    @media (prefers-reduced-motion: reduce) { .ring-outer, .ring-inner { animation: none; } }
+  .affil{margin-top:30px;display:flex;flex-direction:column;gap:13px;border-left:2px solid var(--line);padding-left:18px;}
+  .affil .a-row{display:flex;flex-direction:column;gap:1px;}
+  .affil .a-org{font-weight:600;font-size:14.5px;letter-spacing:-.005em;}
+  .affil .a-org a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+  .affil .a-org a:hover{border-color:var(--beam);}
+  .affil .a-sub{font-size:13px;color:var(--slate);}
+  .affil .a-sub a{color:var(--beam);text-decoration:none;}
+  .affil .a-sub a:hover{text-decoration:underline;}
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 820px) {
-      body { flex-direction: column; }
-      .sidebar {
-        width: 100%; min-width: unset; height: auto; position: static;
-        flex-direction: row; flex-wrap: wrap; align-items: center;
-        gap: 20px; padding: 28px 24px;
-      }
-      .orr-oer-icon { margin-bottom: 0; width: 52px; height: 52px; }
-      .sidebar-field, .sidebar-email, .sidebar-affil { margin-bottom: 0; }
-      nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-      .sidebar-links { margin-top: 0; }
-      .main { padding: 36px 24px 60px; }
-    }
-  </style>
+  .hero-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .btn{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+    text-decoration:none;padding:11px 18px;border-radius:2px;transition:all .22s var(--ease);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn.primary{background:var(--ink);color:#fff;}
+  .btn.primary:hover{background:var(--beam);}
+  .btn.ghost{border:1px solid var(--line);color:var(--slate);}
+  .btn.ghost:hover{border-color:var(--ink);color:var(--ink);}
+
+  /* ---------- SPECTRUM SIGNATURE ---------- */
+  .spectrum-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:4px;
+    padding:18px 20px 14px;position:relative;overflow:hidden;
+    box-shadow:0 1px 0 rgba(12,17,29,.02),0 18px 40px -28px rgba(12,17,29,.22);
+  }
+  .spec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+  .spec-head .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-light);}
+  .spec-head .e{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--ink);}
+  .spec-head .e b{color:var(--beam);font-weight:500;}
+  .spec-svg{display:block;width:100%;height:auto;}
+  .spec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+  .spec-foot span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-light);}
+
+  .grid-line{stroke:var(--line-soft);stroke-width:1;}
+  .axis-line{stroke:var(--line);stroke-width:1.2;}
+  .e0-line{stroke:var(--copper);stroke-width:1;stroke-dasharray:3 4;opacity:.7;}
+  .spec-path{fill:none;stroke:var(--beam);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .spec-fill{fill:url(#beamfill);opacity:.10;}
+  .beam-dot{fill:var(--copper);}
+  .beam-glow{fill:var(--copper);opacity:.16;}
+  .axis-label{font-family:var(--mono);font-size:9.5px;fill:var(--slate-light);letter-spacing:.04em;}
+
+  /* ---------- SECTION SHELL ---------- */
+  .sec{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line);}
+  .sec-dark{background:var(--ink);color:#E7EAF0;border-top:none;}
+  .sec-head{max-width:62ch;}
+  .sec-head .lede{font-family:var(--display);font-size:clamp(18px,2.2vw,21px);color:var(--slate);font-weight:300;line-height:1.5;margin-top:14px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:.34fr .66fr;gap:clamp(28px,5vw,56px);margin-top:34px;align-items:start;}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:8px;}}
+  .about-body p{font-size:17px;color:var(--ink-soft);max-width:60ch;}
+  .about-body strong{font-weight:600;color:var(--ink);}
+  .about-body a{color:var(--beam);text-decoration:none;border-bottom:1px solid rgba(39,65,224,.25);}
+  .about-body a:hover{border-color:var(--beam);}
+  .about-aside{position:sticky;top:84px;}
+  .stat{padding:14px 0;border-bottom:1px solid var(--line);}
+  .stat:first-child{border-top:1px solid var(--line);}
+  .stat .n{font-family:var(--display);font-size:30px;line-height:1;color:var(--ink);}
+  .stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-light);margin-top:6px;}
+
+  /* ---------- RESEARCH ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:38px;border:1px solid var(--line);}
+  @media(max-width:880px){.cards{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.cards{grid-template-columns:1fr;}}
+  .card{background:var(--paper);padding:28px 26px 30px;position:relative;transition:background .25s var(--ease);}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--beam);transform:scaleY(0);transform-origin:top;transition:transform .3s var(--ease);}
+  .card:hover{background:#FBFBFD;}
+  .card:hover::before{transform:scaleY(1);}
+  .card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--beam);}
+  .card h3{font-size:21px;margin:14px 0 10px;font-weight:500;letter-spacing:-.01em;color:var(--ink);}
+  .card p{font-size:14.5px;color:var(--slate);margin:0;line-height:1.58;}
+  .card .sub{margin-left:.3em;color:var(--slate-light);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{margin-top:40px;}
+  .xp{display:grid;grid-template-columns:160px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line);}
+  .xp:last-child{border-bottom:1px solid var(--line);}
+  @media(max-width:640px){.xp{grid-template-columns:1fr;gap:8px;}}
+  .xp .when{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--slate-light);padding-top:4px;}
+  .xp h3{font-size:21px;font-weight:500;margin:0 0 3px;color:var(--ink);}
+  .xp .org{font-size:14.5px;color:var(--beam);font-weight:500;margin-bottom:8px;}
+  .xp .org .where{color:var(--slate-light);font-weight:400;}
+  .xp p{font-size:14.5px;color:var(--slate);margin:0;max-width:62ch;}
+
+  /* ---------- NEWS ---------- */
+  .news{margin-top:36px;display:flex;flex-direction:column;}
+  .ni{display:grid;grid-template-columns:96px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line);align-items:start;}
+  .ni:last-child{border-bottom:1px solid var(--line);}
+  @media(max-width:560px){.ni{grid-template-columns:1fr;gap:6px;}}
+  .ni .date{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate-light);padding-top:3px;}
+  .ni p{font-size:15px;color:var(--ink-soft);margin:0;line-height:1.55;}
+  .ni p em{font-style:italic;color:var(--slate);}
+  .ni .badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);border:1px solid rgba(191,94,42,.35);border-radius:2px;padding:1px 7px;margin-right:8px;display:inline-block;}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pubs{margin-top:40px;counter-reset:pub;}
+  .pub{display:grid;grid-template-columns:54px 1fr;gap:22px;padding:28px 0;border-top:1px solid var(--line);}
+  .pub:last-of-type{border-bottom:1px solid var(--line);}
+  @media(max-width:560px){.pub{grid-template-columns:1fr;gap:10px;}}
+  .pub .idx{font-family:var(--display);font-size:30px;color:var(--line);line-height:.9;font-weight:400;}
+  .pub h3{font-size:19px;font-weight:500;line-height:1.32;margin:0 0 8px;color:var(--ink);letter-spacing:-.005em;}
+  .pub .authors{font-size:14px;color:var(--slate);margin:0 0 5px;}
+  .pub .authors b{color:var(--ink);font-weight:600;}
+  .pub .venue{font-family:var(--display);font-style:italic;font-size:14.5px;color:var(--slate);margin:0 0 12px;}
+  .pub .links{display:flex;gap:10px;flex-wrap:wrap;}
+  .pub .links a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--slate);border:1px solid var(--line);padding:4px 11px;border-radius:2px;transition:all .2s;}
+  .pub .links a:hover{border-color:var(--beam);color:var(--beam);}
+  .pub-note{margin-top:24px;font-size:14px;color:var(--slate);}
+  .pub-note a{color:var(--beam);text-decoration:none;border-bottom:1px solid rgba(39,65,224,.25);}
+
+  /* ---------- AWARDS ---------- */
+  .award{display:grid;grid-template-columns:1fr;gap:6px;margin-top:34px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--copper);border-radius:3px;padding:26px 28px;}
+  .award .title{font-family:var(--display);font-size:22px;font-weight:500;color:var(--ink);}
+  .award .meta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--slate);}
+  .award .desc{font-size:14.5px;color:var(--slate);font-style:italic;font-family:var(--display);margin-top:6px;}
+
+  /* ---------- CONTACT ---------- */
+  .sec-dark .eyebrow{color:#7E93FF;}
+  .sec-dark .eyebrow::before{background:#7E93FF;}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,60px);margin-top:30px;align-items:end;}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:30px;}}
+  .contact h2{font-size:clamp(30px,5vw,52px);color:#fff;font-weight:300;letter-spacing:-.02em;}
+  .contact .blurb{color:#AEB6C6;font-size:16px;max-width:46ch;margin-top:18px;}
+  .contact .email{font-family:var(--mono);font-size:clamp(15px,2.4vw,20px);color:#fff;text-decoration:none;border-bottom:1px solid rgba(126,147,255,.5);padding-bottom:3px;display:inline-block;transition:border-color .2s;}
+  .contact .email:hover{border-color:#7E93FF;}
+  .contact .addr{font-size:13.5px;color:#828CA0;line-height:1.7;margin-top:22px;font-style:normal;}
+  .contact .social{display:flex;gap:14px;margin-top:22px;}
+  .contact .social a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#AEB6C6;text-decoration:none;border:1px solid #2A3346;padding:8px 14px;border-radius:2px;transition:all .2s;}
+  .contact .social a:hover{border-color:#7E93FF;color:#fff;}
+
+  footer.foot{background:var(--ink);color:#5C667A;padding:26px 0 38px;border-top:1px solid #1C2536;}
+  footer.foot .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer.foot span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{scroll-behavior:auto!important;}
+  }
+
+  :focus-visible{outline:2px solid var(--beam);outline-offset:3px;border-radius:2px;}
+</style>
 </head>
 <body>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <svg class="orr-oer-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g class="ring-outer">
-        <circle cx="36" cy="36" r="28" stroke="#2979FF" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4"/>
-        <polygon points="36,7 40,14 32,14" fill="#2979FF" opacity="0.6"/>
-      </g>
-      <g class="ring-inner">
-        <circle cx="36" cy="36" r="18" stroke="#5B9BFF" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.5"/>
-        <polygon points="36,17 40,24 32,24" fill="#5B9BFF" opacity="0.7"/>
-      </g>
-      <circle cx="36" cy="36" r="6" fill="#162438" stroke="#2979FF" stroke-width="1.5"/>
-      <text x="36" y="40" text-anchor="middle" fill="#5B9BFF" font-size="6" font-family="Inter,sans-serif" font-weight="600">O₂</text>
-      <text font-size="5.5" font-family="Inter,sans-serif" fill="#5B9BFF" opacity="0.7"><textPath href="#arc-oer">OER</textPath></text>
-      <text font-size="5.5" font-family="Inter,sans-serif" fill="#2979FF" opacity="0.7"><textPath href="#arc-orr">ORR</textPath></text>
-      <defs>
-        <path id="arc-oer" d="M 8,36 A 28,28 0 0,1 64,36"/>
-        <path id="arc-orr" d="M 64,36 A 28,28 0 0,1 8,36"/>
-      </defs>
-    </svg>
-
-    <div class="sidebar-name">Benard L. Patawah</div>
-    <div class="sidebar-role">Ph.D. Candidate</div>
-    <div class="sidebar-field">Bifunctional ORR/OER electrocatalysts &amp; air cathodes for metal-air batteries</div>
-
-    <div class="sidebar-affil">
-      <strong>Illinois Institute of Technology</strong>
-      Department of Physics · Chicago, IL
+<!-- ===== NAV ===== -->
+<nav class="top">
+  <div class="wrap row">
+    <a class="brand" href="#top" aria-label="Benard L. Patawah — home">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 17 L7 17 L9 9 L11 17 L13 13 L15.5 5 L17 12 L22 12" stroke="#2741E0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>B. L. Patawah</span>
+    </a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#awards">Awards</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="#" aria-label="Curriculum vitae (PDF)">CV ↗</a>
     </div>
-    <div class="sidebar-affil">
-      <strong>Argonne National Laboratory</strong>
-      Graduate Research Assistant
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="eyebrow">Ph.D. Candidate · Physics</span>
+      <h1>Benard&nbsp;L.<br><span class="em">Patawah</span></h1>
+      <div class="role">Electrocatalysis · Metal-Air Batteries · Synchrotron XAS</div>
+      <p class="thesis">Designing the materials that let oxygen breathe in and out of a battery — and watching them work, atom by atom, in real time.</p>
+
+      <div class="affil">
+        <div class="a-row">
+          <div class="a-org"><a href="https://www.iit.edu" target="_blank" rel="noopener">Illinois Institute of Technology</a></div>
+          <div class="a-sub">Department of Physics · Chicago, IL · Advisor: <a href="https://sciprofiles.com/profile/1076199" target="_blank" rel="noopener">Prof. Carlo U. Segre</a></div>
+        </div>
+        <div class="a-row">
+          <div class="a-org"><a href="https://www.anl.gov" target="_blank" rel="noopener">Argonne National Laboratory</a></div>
+          <div class="a-sub">Graduate Research Assistant · Advanced Photon Source</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="#research">View research →</a>
+        <a class="btn ghost" href="#publications">Publications</a>
+      </div>
     </div>
-    <div class="sidebar-affil" style="margin-top:4px;">
-      Advisor: <a href="https://sciprofiles.com/profile/1076199" target="_blank" rel="noopener" style="color:var(--electric-light);">Prof. Carlo U. Segre</a>
+
+    <!-- SIGNATURE: live XANES / EXAFS absorption edge -->
+    <div class="hero-right">
+      <figure class="spectrum-card" aria-label="Animated X-ray absorption spectrum (XANES/EXAFS) illustrating in situ measurement of catalyst structure">
+        <div class="spec-head">
+          <span class="t">In situ XANES · EXAFS</span>
+          <span class="e">μ(E) · <b id="edgeReadout">scanning…</b></span>
+        </div>
+        <svg class="spec-svg" id="specSvg" viewBox="0 0 560 360" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="beamfill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2741E0"/>
+              <stop offset="1" stop-color="#2741E0" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- gridlines -->
+          <g id="gridGroup"></g>
+          <!-- axes -->
+          <line class="axis-line" x1="58" y1="312" x2="540" y2="312"/>
+          <line class="axis-line" x1="58" y1="40" x2="58" y2="312"/>
+          <!-- E0 marker -->
+          <line class="e0-line" id="e0line" x1="0" y1="40" x2="0" y2="312"/>
+          <!-- spectrum -->
+          <path class="spec-fill" id="specFill"></path>
+          <path class="spec-path" id="specPath"></path>
+          <!-- moving beam -->
+          <circle class="beam-glow" id="beamGlow" r="9" cx="-20" cy="-20"/>
+          <circle class="beam-dot" id="beamDot" r="3.4" cx="-20" cy="-20"/>
+          <!-- labels -->
+          <text class="axis-label" x="58" y="332">Energy (eV) →</text>
+          <text class="axis-label" x="14" y="44" transform="rotate(-90 14 44)" text-anchor="end">Normalized μ(E)</text>
+          <text class="axis-label" id="e0label" x="0" y="54" text-anchor="middle">E₀</text>
+        </svg>
+        <div class="spec-foot">
+          <span>Pre-edge → White line → EXAFS</span>
+          <span id="elementLabel">Mn K-edge</span>
+        </div>
+      </figure>
     </div>
+  </div>
+</header>
 
-    <div class="sidebar-email">
-      <a href="mailto:blawer@hawk.illinoistech.edu">blawer@hawk.illinoistech.edu</a>
+<!-- ===== ABOUT ===== -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <span class="eyebrow reveal">Introduction</span>
+    <h2 class="sec-title reveal">About</h2>
+    <div class="about-grid">
+      <aside class="about-aside reveal">
+        <div class="stat"><div class="n">ORR<span style="color:var(--line)">/</span>OER</div><div class="l">Bifunctional focus</div></div>
+        <div class="stat"><div class="n">APS</div><div class="l">Advanced Photon Source</div></div>
+        <div class="stat"><div class="n">EXAFS</div><div class="l">In situ · operando</div></div>
+      </aside>
+      <div class="about-body reveal">
+        <p>I am a Ph.D. candidate in the Department of Physics at <a href="https://www.iit.edu" target="_blank" rel="noopener">Illinois Institute of Technology</a>, advised by <a href="https://sciprofiles.com/profile/1076199" target="_blank" rel="noopener">Prof. Carlo U. Segre</a>, and a graduate research assistant at <a href="https://www.anl.gov" target="_blank" rel="noopener">Argonne National Laboratory</a> in Chicago.</p>
+        <p>My work centers on the rational design of <strong>bifunctional electrocatalysts</strong> that simultaneously drive the <strong>oxygen reduction reaction (ORR)</strong> and the <strong>oxygen evolution reaction (OER)</strong> — the two half-reactions that govern the discharge and recharge of metal-air batteries. I develop earth-abundant catalyst and air-cathode architectures for aqueous metal-air systems.</p>
+        <p>To understand <em>why</em> these materials behave the way they do, I use synchrotron-based <strong>in situ X-ray absorption spectroscopy</strong> (EXAFS / XANES) to probe the local structural and electronic evolution of catalysts under real electrochemical conditions — connecting atomic-scale changes directly to observable electrocatalytic performance.</p>
+      </div>
     </div>
+  </div>
+</section>
 
-    <nav>
-      <ul>
-        <li><a href="#about" class="active">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<!-- ===== RESEARCH ===== -->
+<section class="sec" id="research">
+  <div class="wrap">
+    <span class="eyebrow reveal">Focus Areas</span>
+    <h2 class="sec-title reveal">Research Interests</h2>
+    <div class="sec-head reveal"><p class="lede">Six threads, one question: how do you make oxygen electrochemistry reversible, cheap, and durable — and prove it at the atomic scale.</p></div>
 
-    <div class="sidebar-links">
-      <a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://www.linkedin.com/in/benard-patawah-8a6aa0222/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="#" target="_blank" rel="noopener">CV</a>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="tag">Catalysis</div>
+        <h3>Bifunctional ORR/OER Catalysis</h3>
+        <p>Designing single earth-abundant materials that efficiently drive both oxygen half-reactions with minimal overpotential.</p>
+      </article>
+      <article class="card reveal">
+        <div class="tag">Battery · Cathode</div>
+        <h3>Metal-Air Battery Air Cathodes</h3>
+        <p>Building and testing aqueous air electrode architectures for rechargeable Zn-air, Fe-air, and K-air battery systems.</p>
+      </article>
+      <article class="card reveal">
+        <div class="tag">Materials</div>
+        <h3>Transition Metal Oxides &amp; Composites</h3>
+        <p>Synthesizing and probing earth-abundant transition metal oxide composites as electrocatalysts for air-cathode applications.</p>
+      </article>
+      <article class="card reveal">
+        <div class="tag">Battery · Oxide</div>
+        <h3>Oxide-Air Battery Materials</h3>
+        <p>Investigating earth-abundant oxide nanomaterials as anode and cathode candidates for next-generation oxide-air battery architectures.</p>
+      </article>
+      <article class="card reveal">
+        <div class="tag">Spectroscopy</div>
+        <h3>In Situ X-ray Spectroscopy</h3>
+        <p>Using synchrotron EXAFS/XANES at Argonne's Advanced Photon Source to track catalyst structure under operating conditions.</p>
+      </article>
+      <article class="card reveal">
+        <div class="tag">CO₂ Reduction</div>
+        <h3>CO₂ Reduction Electrocatalysis</h3>
+        <p>Investigating transition metal phosphide electrocatalysts for electrochemical CO₂ reduction, using in situ X-ray spectroscopy to resolve metal–phosphorus bond dynamics under operating conditions.</p>
+      </article>
     </div>
-  </aside>
+  </div>
+</section>
 
-  <!-- MAIN -->
-  <main class="main">
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="section-label">Introduction</div>
-      <h1 class="section-title">About</h1>
-      <div class="prose">
-        <p>
-          I am a Ph.D. candidate in the Department of Physics at
-          <a href="https://www.iit.edu" target="_blank" rel="noopener">Illinois Institute of Technology</a>,
-          advised by <a href="https://sciprofiles.com/profile/1076199" target="_blank" rel="noopener">Prof. Carlo U. Segre</a>,
-          and a graduate research assistant at
-          <a href="https://www.anl.gov" target="_blank" rel="noopener">Argonne National Laboratory</a> in Chicago.
-        </p>
-        <p>
-          My research focuses on the rational design of bifunctional electrocatalysts that simultaneously
-          drive the <strong>oxygen reduction reaction (ORR)</strong> and the
-          <strong>oxygen evolution reaction (OER)</strong> — the two half-reactions that govern the
-          discharge and recharge of metal-air batteries. I develop materials ranging from
-          Pd@MnO₂ core-shell nanostructures to MnOx–graphene oxide composites as air cathodes
-          for aqueous metal-air battery systems.
-        </p>
-        <p>
-          I use synchrotron-based in situ X-ray absorption spectroscopy (EXAFS/XANES) to probe
-          the local structural and electronic evolution of catalysts under real electrochemical conditions,
-          directly connecting atomic-scale changes to observable electrocatalytic performance.
-        </p>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section class="section" id="research">
-      <div class="section-label">Focus Areas</div>
-      <h2 class="section-title">Research Interests</h2>
-      <div class="research-grid">
-        <div class="research-card">
-          <div class="research-card-title">Bifunctional ORR/OER Catalysis</div>
-          <div class="research-card-desc">Designing single earth-abundant materials that efficiently drive both oxygen half-reactions with minimal overpotential.</div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-title">Metal-Air Battery Air Cathodes</div>
-          <div class="research-card-desc">Building and testing aqueous air electrode architectures for rechargeable Zn-air, Fe-air, and K-air battery systems.</div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-title">Transition Metal Oxides &amp; Composites</div>
-          <div class="research-card-desc">Synthesizing and probing MnOx, Fe₂O₃:Bi, and related oxide composites as earth-abundant electrocatalysts for air-cathode applications.</div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-title">Oxide-Air Battery Materials</div>
-          <div class="research-card-desc">Investigating Fe₂O₃:Bi nanoparticles and analogous oxide systems as anodes and cathodes for next-generation oxide-air battery architectures.</div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-title">In Situ X-ray Spectroscopy</div>
-          <div class="research-card-desc">Using synchrotron EXAFS/XANES at Argonne's Advanced Photon Source to track catalyst structure under operating conditions.</div>
-        </div>
-        <div class="research-card">
-          <div class="research-card-title">CO₂ Reduction Electrocatalysis</div>
-          <div class="research-card-desc">Investigating transition metal phosphides (MoP, Ni₂P, NiCoP) for eCO₂RR, using in situ EXAFS to reveal Mo–P bond dynamics.</div>
+<!-- ===== EXPERIENCE ===== -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <span class="eyebrow reveal">Background</span>
+    <h2 class="sec-title reveal">Experience</h2>
+    <div class="timeline">
+      <div class="xp reveal">
+        <div class="when">Current</div>
+        <div>
+          <h3>Graduate Research Assistant</h3>
+          <div class="org">Argonne National Laboratory <span class="where">· Chicago, IL</span></div>
+          <p>Conducting synchrotron-based in situ X-ray absorption spectroscopy at the Advanced Photon Source to study electrocatalyst structure during ORR/OER and CO₂ reduction reactions.</p>
         </div>
       </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="section-label">Background</div>
-      <h2 class="section-title">Experience</h2>
-      <ul class="exp-list">
-        <li class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-body">
-            <div class="exp-title">Graduate Research Assistant</div>
-            <div class="exp-org">Argonne National Laboratory</div>
-            <div class="exp-meta">Chicago, IL · Current</div>
-            <div class="exp-desc">Conducting synchrotron-based in situ X-ray absorption spectroscopy at the Advanced Photon Source to study electrocatalyst structure during ORR/OER and CO₂ reduction reactions.</div>
-          </div>
-        </li>
-        <li class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-body">
-            <div class="exp-title">Ph.D. Candidate</div>
-            <div class="exp-org">Illinois Institute of Technology — Department of Physics</div>
-            <div class="exp-meta">Chicago, IL · Current · Advisor: Prof. Carlo U. Segre</div>
-            <div class="exp-desc">Designing and characterizing bifunctional ORR/OER electrocatalysts — including Pd@MnO₂ and MnOxGO systems — as air cathodes for rechargeable metal-air batteries.</div>
-          </div>
-        </li>
-        <li class="exp-item">
-          <div class="exp-dot"></div>
-          <div class="exp-body">
-            <div class="exp-title">Research Assistant · Contract</div>
-            <div class="exp-org">Influit Energy</div>
-            <div class="exp-meta">United States · Remote · Jun 2022 – Jun 2023 · 1 yr 1 mo</div>
-            <div class="exp-desc">Developed novel bifunctional OER/ORR cathode catalyst materials for metal-air battery applications.</div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- NEWS -->
-    <section class="section" id="news">
-      <div class="section-label">Updates</div>
-      <h2 class="section-title">News</h2>
-      <ul class="news-list">
-        <li>
-          <span class="news-date">2026</span>
-          <span>Paper accepted in <em>ACS Omega</em>: "In Situ EXAFS Study of Mo–P Bond Dynamics in Molybdenum Phosphide during CO₂ Reduction and Hydrogen Evolution."</span>
-        </li>
-        <li>
-          <span class="news-date">2025</span>
-          <span>Presented "A Highly Scalable and Cost-Effective Pd@MnO₂ Bifunctional Catalyst for ORR/OER" at the ECS Meeting (MA2025-02, Abstract #2533).</span>
-        </li>
-        <li>
-          <span class="news-date">Aug 2024</span>
-          <span>🏆 Received the <strong>Amptek Award for Best Student XRF Poster</strong> at the 73rd Denver X-ray Conference (DXC 2024) for the work: "XAS Study of the Local Atomic Environment of Fe K-Edge in Fe₂O₃:Bi Nanoparticles as Anode for Oxide-Air Battery Application."</span>
-        </li>
-        <li>
-          <span class="news-date">Aug 2024</span>
-          <span>Attended the 73rd Denver X-ray Conference (DXC 2024) in Westminster, CO — participated in sessions on biomedical, general XRD/XRF, and non-ambient diffraction.</span>
-        </li>
-        <li>
-          <span class="news-date">Aug 2023</span>
-          <span>Presented poster "XAS Study of Local Atomic Environment Mn-Edge in MnOxGO Nanocomposites as Air-Cathode for Metal-Air Battery Application" at the 72nd Denver X-ray Conference (DXC 2023), Westminster, CO.</span>
-        </li>
-        <li>
-          <span class="news-date">2023</span>
-          <span>Co-authored review "Aqueous Air Cathodes and Catalysts for Metal–Air Batteries" published in <em>Current Opinion in Electrochemistry</em>.</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- PUBLICATIONS -->
-    <section class="section" id="publications">
-      <div class="section-label">Selected Works</div>
-      <h2 class="section-title">Publications &amp; Presentations</h2>
-
-      <div class="pub-item">
-        <div class="pub-num">1</div>
-        <div class="pub-body">
-          <div class="pub-title">In Situ EXAFS Study of Mo–P Bond Dynamics in Molybdenum Phosphide during CO₂ Reduction and Hydrogen Evolution</div>
-          <div class="pub-authors">Karen A. Castañeda, Ishani Senevirathna, <strong>Benard Patawah</strong>, Ning Su, Mohammad Asadi, Carlo U. Segre</div>
-          <div class="pub-venue">ACS Omega, 2026</div>
-          <div class="pub-links">
-            <a class="pub-link" href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-          </div>
+      <div class="xp reveal">
+        <div class="when">Current</div>
+        <div>
+          <h3>Ph.D. Candidate</h3>
+          <div class="org">Illinois Institute of Technology — Physics <span class="where">· Advisor: Prof. Carlo U. Segre</span></div>
+          <p>Designing and characterizing bifunctional ORR/OER electrocatalysts and air-cathode architectures for rechargeable metal-air batteries, with structure resolved by in situ XAS.</p>
         </div>
       </div>
-
-      <div class="pub-item">
-        <div class="pub-num">2</div>
-        <div class="pub-body">
-          <div class="pub-title">A Highly Scalable and Cost-Effective Pd@MnO₂ Bifunctional Catalyst for ORR/OER</div>
-          <div class="pub-authors"><strong>Benard Lawer Patawah</strong>, Carlo U. Segre</div>
-          <div class="pub-venue">ECS Meeting Abstracts, MA2025-02, No. 53, p. 2533, 2025</div>
-          <div class="pub-links">
-            <a class="pub-link" href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-          </div>
+      <div class="xp reveal">
+        <div class="when">Jun 2022 – Jun 2023</div>
+        <div>
+          <h3>Research Assistant · Contract</h3>
+          <div class="org">Influit Energy <span class="where">· Remote, United States</span></div>
+          <p>Developed novel bifunctional OER/ORR cathode catalyst materials for metal-air battery applications.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="pub-item">
-        <div class="pub-num">3</div>
-        <div class="pub-body">
-          <div class="pub-title">Aqueous Air Cathodes and Catalysts for Metal–Air Batteries</div>
-          <div class="pub-authors">Elena V. Timofeeva, Carlo U. Segre, Gavin S. Pour, Matthew Vazquez, <strong>Benard L. Patawah</strong></div>
-          <div class="pub-venue">Current Opinion in Electrochemistry, February 2023</div>
-          <div class="pub-links">
-            <a class="pub-link" href="https://www.sciencedirect.com/science/article/abs/pii/S245191032300039X" target="_blank" rel="noopener">Paper</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+<!-- ===== NEWS ===== -->
+<section class="sec" id="news">
+  <div class="wrap">
+    <span class="eyebrow reveal">Updates</span>
+    <h2 class="sec-title reveal">News</h2>
+    <div class="news">
+      <div class="ni reveal">
+        <div class="date">2026</div>
+        <p>Paper accepted in <em>ACS Omega</em>: “In Situ EXAFS Study of Mo–P Bond Dynamics in Molybdenum Phosphide during CO₂ Reduction and Hydrogen Evolution.”</p>
+      </div>
+      <div class="ni reveal">
+        <div class="date">2025</div>
+        <p>Presented “A Highly Scalable and Cost-Effective Pd@MnO₂ Bifunctional Catalyst for ORR/OER” at the ECS Meeting (MA2025-02, Abstract #2533).</p>
+      </div>
+      <div class="ni reveal">
+        <div class="date">Aug 2024</div>
+        <p><span class="badge">Award</span>Received the <strong>Amptek Award for Best Student XRF Poster</strong> at the 73rd Denver X-ray Conference (DXC 2024) for “XAS Study of the Local Atomic Environment of Fe K-Edge in Fe₂O₃:Bi Nanoparticles as Anode for Oxide-Air Battery Application.”</p>
+      </div>
+      <div class="ni reveal">
+        <div class="date">Aug 2024</div>
+        <p>Attended the 73rd Denver X-ray Conference (DXC 2024) in Westminster, CO — sessions on biomedical, general XRD/XRF, and non-ambient diffraction.</p>
+      </div>
+      <div class="ni reveal">
+        <div class="date">Aug 2023</div>
+        <p>Presented poster “XAS Study of Local Atomic Environment Mn-Edge in MnOxGO Nanocomposites as Air-Cathode for Metal-Air Battery Application” at the 72nd Denver X-ray Conference (DXC 2023).</p>
+      </div>
+      <div class="ni reveal">
+        <div class="date">2023</div>
+        <p>Co-authored the review “Aqueous Air Cathodes and Catalysts for Metal–Air Batteries” in <em>Current Opinion in Electrochemistry</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PUBLICATIONS ===== -->
+<section class="sec" id="publications">
+  <div class="wrap">
+    <span class="eyebrow reveal">Selected Works</span>
+    <h2 class="sec-title reveal">Publications &amp; Presentations</h2>
+    <div class="pubs">
+      <article class="pub reveal">
+        <div class="idx">01</div>
+        <div>
+          <h3>In Situ EXAFS Study of Mo–P Bond Dynamics in Molybdenum Phosphide during CO₂ Reduction and Hydrogen Evolution</h3>
+          <p class="authors">Karen A. Castañeda, Ishani Senevirathna, <b>Benard Patawah</b>, Ning Su, Mohammad Asadi, Carlo U. Segre</p>
+          <p class="venue">ACS Omega · 2026</p>
+          <div class="links"><a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar ↗</a></div>
+        </div>
+      </article>
+      <article class="pub reveal">
+        <div class="idx">02</div>
+        <div>
+          <h3>A Highly Scalable and Cost-Effective Pd@MnO₂ Bifunctional Catalyst for ORR/OER</h3>
+          <p class="authors"><b>Benard Lawer Patawah</b>, Carlo U. Segre</p>
+          <p class="venue">ECS Meeting Abstracts · MA2025-02, No. 53, p. 2533 · 2025</p>
+          <div class="links"><a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar ↗</a></div>
+        </div>
+      </article>
+      <article class="pub reveal">
+        <div class="idx">03</div>
+        <div>
+          <h3>Aqueous Air Cathodes and Catalysts for Metal–Air Batteries</h3>
+          <p class="authors">Elena V. Timofeeva, Carlo U. Segre, Gavin S. Pour, Matthew Vazquez, <b>Benard L. Patawah</b></p>
+          <p class="venue">Current Opinion in Electrochemistry · February 2023</p>
+          <div class="links">
+            <a href="https://www.sciencedirect.com/science/article/abs/pii/S245191032300039X" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar ↗</a>
           </div>
         </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-num">4</div>
-        <div class="pub-body">
-          <div class="pub-title">XAS Study of Local Atomic Environment Mn-Edge in MnOxGO Nanocomposites as Air-Cathode for Metal-Air Battery Application</div>
-          <div class="pub-authors"><strong>Benard Lawer Patawah</strong></div>
-          <div class="pub-venue">72nd Denver X-ray Conference (DXC 2023), Westminster, CO — XRF Poster Session, August 2023</div>
-          <div class="pub-links">
-            <a class="pub-link" href="https://www.dxcicdd.com/2023-dxc-summary/" target="_blank" rel="noopener">Conference</a>
-          </div>
+      </article>
+      <article class="pub reveal">
+        <div class="idx">04</div>
+        <div>
+          <h3>XAS Study of Local Atomic Environment Mn-Edge in MnOxGO Nanocomposites as Air-Cathode for Metal-Air Battery Application</h3>
+          <p class="authors"><b>Benard Lawer Patawah</b></p>
+          <p class="venue">72nd Denver X-ray Conference (DXC 2023), Westminster, CO — XRF Poster Session · August 2023</p>
+          <div class="links"><a href="https://www.dxcicdd.com/2023-dxc-summary/" target="_blank" rel="noopener">Conference ↗</a></div>
         </div>
+      </article>
+    </div>
+    <p class="pub-note reveal">Full list available on <a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  </div>
+</section>
+
+<!-- ===== AWARDS ===== -->
+<section class="sec" id="awards">
+  <div class="wrap">
+    <span class="eyebrow reveal">Recognition</span>
+    <h2 class="sec-title reveal">Awards</h2>
+    <div class="award reveal">
+      <div class="title">Amptek Award — Best Student XRF Poster</div>
+      <div class="meta">Denver X-ray Conference (DXC) · Westminster, CO · 2024</div>
+      <div class="desc">“XAS Study of the Local Atomic Environment of Fe K-Edge in Fe₂O₃:Bi Nanoparticles as Anode for Oxide-Air Battery Application.”</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="sec sec-dark contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">Get in Touch</span>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2>Let's talk electrons<br>and edges.</h2>
+        <p class="blurb">I welcome inquiries about research collaborations, electrocatalysis and metal-air batteries, and prospective students interested in in situ X-ray spectroscopy.</p>
       </div>
-
-      <p style="font-size:0.82rem; color:var(--mist); margin-top:16px; max-width:var(--content-max);">
-        Full list on <a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.
-      </p>
-    </section>
-
-    <!-- AWARDS -->
-    <section class="section" id="awards">
-      <div class="section-label">Recognition</div>
-      <h2 class="section-title">Awards</h2>
-      <ul class="exp-list">
-        <li class="exp-item">
-          <div class="exp-dot" style="background: #F6C90E;"></div>
-          <div class="exp-body">
-            <div class="exp-title">Amptek Award for Best Student XRF Poster</div>
-            <div class="exp-org">Denver X-ray Conference (DXC)</div>
-            <div class="exp-meta">Westminster, CO · 2024</div>
-            <div class="exp-desc">Awarded for the poster presentation: <em>"XAS Study of the Local Atomic Environment of Fe K-Edge in Fe₂O₃:Bi Nanoparticles as Anode for Oxide-Air Battery Application."</em></div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="section-label">Get in Touch</div>
-      <h2 class="section-title">Contact</h2>
-      <div class="contact-block">
-        <strong>Benard L. Patawah</strong>
-        <p>
-          I welcome inquiries about research collaborations, shared interests in electrocatalysis
-          and metal-air batteries, and prospective students interested in in situ X-ray spectroscopy.
-        </p>
-        <p>
-          ✉ <a href="mailto:blawer@hawk.illinoistech.edu">blawer@hawk.illinoistech.edu</a><br>
-          Department of Physics<br>
-          Illinois Institute of Technology<br>
+      <div class="reveal">
+        <a class="email" href="mailto:blawer@hawk.illinoistech.edu">blawer@hawk.illinoistech.edu</a>
+        <address class="addr">
+          Benard L. Patawah<br>
+          Department of Physics, Illinois Institute of Technology<br>
           3101 S. Dearborn St., Chicago, IL 60616
-        </p>
+        </address>
+        <div class="social">
+          <a href="https://scholar.google.com/citations?user=K95ZNVMAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+          <a href="https://www.linkedin.com/in/benard-patawah-8a6aa0222/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#">CV</a>
+        </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-  </main>
+<footer class="foot">
+  <div class="wrap row">
+    <span>© 2026 Benard L. Patawah</span>
+    <span>Physics · Illinois Tech × Argonne APS</span>
+  </div>
+</footer>
 
-  <script>
-    const sections = document.querySelectorAll('.section');
-    const navLinks = document.querySelectorAll('nav a');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.remove('active'));
-          const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
-          if (active) active.classList.add('active');
-        }
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- build a physically-flavored XANES + EXAFS curve ---------- */
+  var X0=58, X1=540, Y0=40, Y1=312;        // plot box
+  var W=X1-X0;
+  var e0frac=0.30;                          // position of absorption edge across the box
+  function mu(t){ // t in [0,1] across energy axis
+    var x=t;
+    var pre=0.04;
+    // small pre-edge feature just before the edge
+    var preEdge=0.10*Math.exp(-Math.pow((x-(e0frac-0.045))/0.018,2));
+    // arctangent edge step
+    var step=0.92*(0.5+Math.atan((x-e0frac)/0.022)/Math.PI);
+    // white-line peak right at the edge
+    var white=0.42*Math.exp(-Math.pow((x-(e0frac+0.018))/0.03,2));
+    // damped EXAFS oscillations after the edge
+    var exafs=0;
+    if(x>e0frac){
+      var k=(x-e0frac);
+      exafs=0.16*Math.exp(-6.0*k)*Math.sin(34*k-0.4)
+           +0.06*Math.exp(-3.2*k)*Math.sin(18*k+0.8);
+    }
+    return pre+preEdge+step+white+exafs;
+  }
+  // sample
+  var N=240, pts=[];
+  var muMin=Infinity, muMax=-Infinity, vals=[];
+  for(var i=0;i<=N;i++){var t=i/N; var m=mu(t); vals.push(m); if(m<muMin)muMin=m; if(m>muMax)muMax=m;}
+  for(var j=0;j<=N;j++){
+    var t=j/N;
+    var nx=X0+t*W;
+    var ny=Y1-((vals[j]-muMin)/(muMax-muMin))*(Y1-Y0)*0.96 - 6;
+    pts.push([nx,ny]);
+  }
+  // smooth path (Catmull-Rom -> cubic bezier)
+  function smooth(p){
+    var d="M"+p[0][0].toFixed(2)+","+p[0][1].toFixed(2);
+    for(var i=0;i<p.length-1;i++){
+      var p0=p[i-1]||p[i], p1=p[i], p2=p[i+1], p3=p[i+2]||p2;
+      var c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+      var c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+      d+="C"+c1x.toFixed(2)+","+c1y.toFixed(2)+" "+c2x.toFixed(2)+","+c2y.toFixed(2)+" "+p2[0].toFixed(2)+","+p2[1].toFixed(2);
+    }
+    return d;
+  }
+  var dPath=smooth(pts);
+  var path=document.getElementById("specPath");
+  var fill=document.getElementById("specFill");
+  path.setAttribute("d",dPath);
+  fill.setAttribute("d",dPath+" L"+X1+","+Y1+" L"+X0+","+Y1+" Z");
+
+  // gridlines
+  var g=document.getElementById("gridGroup"), gx="";
+  for(var gi=1;gi<=3;gi++){var yy=Y0+(Y1-Y0)*gi/4;gx+='<line class="grid-line" x1="58" y1="'+yy.toFixed(1)+'" x2="540" y2="'+yy.toFixed(1)+'"/>';}
+  for(var gj=1;gj<=4;gj++){var xx=X0+W*gj/5;gx+='<line class="grid-line" x1="'+xx.toFixed(1)+'" y1="40" x2="'+xx.toFixed(1)+'" y2="312"/>';}
+  g.innerHTML=gx;
+
+  // E0 marker
+  var e0x=X0+e0frac*W;
+  var e0l=document.getElementById("e0line"); e0l.setAttribute("x1",e0x); e0l.setAttribute("x2",e0x);
+  document.getElementById("e0label").setAttribute("x",e0x);
+
+  /* ---------- animate the scan ---------- */
+  var len=path.getTotalLength();
+  var dot=document.getElementById("beamDot"), glow=document.getElementById("beamGlow");
+  var readout=document.getElementById("edgeReadout");
+  var EDGE_E=6539; // Mn K-edge eV (display flavor)
+  var SPAN=120;    // eV window
+
+  function placeDot(frac){
+    var pt=path.getPointAtLength(len*frac);
+    dot.setAttribute("cx",pt.x); dot.setAttribute("cy",pt.y);
+    glow.setAttribute("cx",pt.x); glow.setAttribute("cy",pt.y);
+    var eV=Math.round(EDGE_E-SPAN*0.3+SPAN*frac);
+    readout.textContent=eV+" eV";
+  }
+
+  if(reduce){
+    path.style.strokeDasharray="none";
+    readout.textContent=EDGE_E+" eV";
+    dot.setAttribute("opacity","0"); glow.setAttribute("opacity","0");
+  } else {
+    path.style.strokeDasharray=len+" "+len;
+    path.style.strokeDashoffset=len;
+    fill.style.opacity="0";
+    var start=null, DUR=2200;
+    function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+    function frame(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/DUR,1);
+      var e=ease(p);
+      path.style.strokeDashoffset=len*(1-e);
+      fill.style.opacity=(0.10*e).toFixed(3);
+      placeDot(e);
+      if(p<1){requestAnimationFrame(frame);}
+      else{readout.innerHTML=EDGE_E+" eV";}
+    }
+    // kick off slightly after load
+    setTimeout(function(){requestAnimationFrame(frame);},350);
+  }
+
+  /* ---------- scroll reveals ---------- */
+  if(!reduce && "IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
       });
-    }, { threshold: 0.4 });
-    sections.forEach(s => observer.observe(s));
-  </script>
-
+    },{threshold:0.12,rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el,i){
+      el.style.transitionDelay=(Math.min(i%3,3)*0.05)+"s";
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+  }
+})();
+</script>
 </body>
 </html>
